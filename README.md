@@ -35,7 +35,7 @@ This standalone version is derived from the subprogram in schmutzi (https://gith
 
 ### Ubuntu PPA
 
-On Ubuntu 24.04 LTS (noble), install bam2prof from the author's [Launchpad PPA](https://launchpad.net/~grenaud/+archive/ubuntu/bam2prof):
+On Ubuntu 24.04 LTS (noble) and 26.04 (resolute), install bam2prof from the author's [Launchpad PPA](https://launchpad.net/~grenaud/+archive/ubuntu/bam2prof):
 
     sudo add-apt-repository ppa:grenaud/bam2prof
     sudo apt update
