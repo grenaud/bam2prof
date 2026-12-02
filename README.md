@@ -33,6 +33,18 @@ This standalone version is derived from the subprogram in schmutzi (https://gith
 
 ## Installation
 
+### Ubuntu PPA
+
+On Ubuntu 24.04 LTS (noble), install bam2prof from the author's [Launchpad PPA](https://launchpad.net/~grenaud/+archive/ubuntu/bam2prof):
+
+    sudo add-apt-repository ppa:grenaud/bam2prof
+    sudo apt update
+    sudo apt install bam2prof
+
+The package installs the `bam2prof` command and `bam2prof-plot`, the plotting script.
+
+### From source
+
 To build bam2prof, follow these steps:
 
 1. Clone the Repository:
