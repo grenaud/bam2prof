@@ -9,6 +9,8 @@
 // Modified and extended by Louis Kraft
 
 
+#define BAM2PROF_VERSION "1.1.2"
+
 int main (int argc, char *argv[]) {
 
     string file5pDefault="/dev/stdout";
@@ -45,8 +47,10 @@ int main (int argc, char *argv[]) {
     bool failsafe=false;
     bool metaMode=false;
     bool paired=false;
+    uint64_t skippedPaired=0; //paired reads skipped because -paired was not given
     bool quiet=true;
     bool classicMode=true;
+    bool classicSet=false;    //-classic given explicitly
     double precisionThresh=0.0;
     double precisionConverge=0.01;
     int stepsizeConverge=500;
@@ -107,6 +111,8 @@ int main (int argc, char *argv[]) {
 			"\t\t"+"-3p\t[output file]\tOutput profile for the 3' end (Default: "+stringify(file3pDefault)+")\n"+
 			"\t\t"+"-o\t[output dir]\tOutput Directory for all matrices (Default: "+stringify(outDir)+")\n"+			
 			"\t\t"+"-dp\t\t\tOutput in damage-patterns format (Default: "+booleanAsString(dpFormat)+")\n"+
+			"\t\t"+"--version\t\tPrint the version and exit\n"+
+			"\t\t"+"--help\t\t\tPrint this message and exit (-h is the human readable output option)\n"+
 			"\t\t"+"-h\t\t\tMore human readible output (Default: "+booleanAsString(hFormat)+")\n"+
 			"\t\t"+"-q\t\t\tDo not print why reads are skipped. Turn On [1] or Off [0] (Default: "+booleanAsString(quiet)+")\n"+
 
@@ -116,11 +122,21 @@ int main (int argc, char *argv[]) {
 		       
 			"\n");
 
-    if(argc == 1 ||
-       (argc == 2 && (string(argv[0]) == "--help") )
-    ){
+    if(argc == 1){
 	cerr << "Usage "<<usage<<endl;
-	return 1;       
+	return 1;
+    }
+
+    //-h is already taken (human readable output), so help is --help / -help
+    for(int i=1;i<argc;i++){
+	if(string(argv[i]) == "--version" || string(argv[i]) == "-version"){
+	    cout << "bam2prof " << BAM2PROF_VERSION << endl;
+	    return 0;
+	}
+	if(string(argv[i]) == "--help" || string(argv[i]) == "-help"){
+	    cout << "Usage "<<usage<<endl;
+	    return 0;
+	}
     }
 
     
@@ -150,6 +166,7 @@ int main (int argc, char *argv[]) {
 
 	if(string(argv[i]) == "-classic"  ){
 	    classicMode=true;
+	    classicSet=true;
 	    continue;
 	}
 
@@ -345,9 +362,13 @@ int main (int argc, char *argv[]) {
 	return 1;
     }
 
-    if ( classicMode && metaMode ){
+    if ( classicSet && metaMode ){
 	std::cerr << "Error: cannot specify both -classic and -meta )" << std::endl;
 	return 1;
+    }
+
+    if ( metaMode ){ //-classic is the default; -meta replaces it
+	classicMode=false;
     }
 
     if ( !classicMode && !metaMode ){
@@ -701,6 +722,7 @@ int main (int argc, char *argv[]) {
 	    
 	    if(!paired){    
 		if(ispaired){
+		    skippedPaired++;
 		    if(!quiet)
 			cerr<<"skipping "<<bam_get_qname(b)<<" is paired (can be considered using the -paired flag)"<<endl;
 		    continue;
@@ -989,6 +1011,10 @@ int main (int argc, char *argv[]) {
 		classFP << lengthAndCount.second << "\t" << lengthAndCount.first << "\n";
 	    }
 	}
+    }
+
+    if(skippedPaired > 0){
+	cerr<<"Warning: skipped "<<skippedPaired<<" paired reads; use the -paired flag to include them (paired-end input gives empty profiles without it)"<<endl;
     }
 
     // Clean up

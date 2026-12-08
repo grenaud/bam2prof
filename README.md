@@ -147,6 +147,9 @@ Key Options:
 - -minq <int>: Set the minimum base quality score to consider. Bases with quality scores below this threshold will be ignored.
 - -minl <int>: Define the minimum read length to process. Reads shorter than this length will be skipped.
 - -length <int>: Specify the length of the profile to generate. This determines how many bases from the ends of reads are analyzed.
+- -paired: Also process paired reads. Without it, paired reads are skipped, and a warning with their count is printed at the end of the run, because paired-end input would otherwise give empty profiles.
+- -meta: Write one profile per reference instead of one per BAM file (cannot be combined with `-classic`, which is the default).
+- --version: Print the version and exit. `--help` prints the usage (`-h` is the human readable output option).
 - -5p <file>: Output file for the 5' end substitution profile.
 - -3p <file>: Output file for the 3' end substitution profile.
 - -is <file>: Also compute the fragment size distribution over the same reads used for the profile and write it to `<file>` as `count<TAB>length` per line, sorted by length. Two classes of molecules are reported: **properly paired** fragments, as `abs(TLEN)` of read1 (needs `-paired`; pairs without the proper-pair flag, or whose mates map to different contigs, are left out), and **merged / single-end** molecules, as their `SEQ` length. `<file>` holds both together; the classes are also written separately to `<file>.properly_paired` and `<file>.merged`. Plot them with `src/plot_bam2prof.py --isize <file>`.
