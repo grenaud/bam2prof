@@ -1,5 +1,6 @@
 // utility.cpp
 #include "utilityFunctions.h"
+#include <limits>
 
 const int offset=0;
 int numberOfCycles;
@@ -43,6 +44,11 @@ double returnRatioFS(int num,int denom,double errorToRemove,bool failsafe){
       return ((double(num)/double(denom))-errorToRemove);
     }
   }else{
+    if(denom==0){
+      //0/0 gives a NaN whose sign depends on the CPU (-nan on x86, nan on aarch64);
+      //return one fixed NaN so that the output is the same everywhere
+      return std::numeric_limits<double>::quiet_NaN();
+    }
     return ((double(num)/double(denom)-errorToRemove));
   }
 };

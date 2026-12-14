@@ -9,7 +9,7 @@
 // Modified and extended by Louis Kraft
 
 
-#define BAM2PROF_VERSION "1.1.2"
+#define BAM2PROF_VERSION "1.1.3"
 
 int main (int argc, char *argv[]) {
 
@@ -599,7 +599,7 @@ int main (int argc, char *argv[]) {
     typesOfDimer5pSingleTmp = typesOfDimer5pSingleTmp;
     typesOfDimer3pSingleTmp = typesOfDimer3pSingleTmp;
     
-    uint64_u totalMapped = 0;
+    uint64_t totalMapped = 0; //uint64_t, not htslib's uint64_u: that type only exists where unaligned access is allowed (x86), so aarch64 did not compile
     
     bool stopEarly = false;
     bool isConvergedOnce = false;
