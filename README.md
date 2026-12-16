@@ -243,7 +243,7 @@ BibTeX:
   volume    = {41},
   number    = {8},
   pages     = {btaf407},
-  publisher = {Oxford University Press},
+  publisher = {{Oxford University Press}},
   doi       = {10.1093/bioinformatics/btaf407},
   url       = {https://doi.org/10.1093/bioinformatics/btaf407}
 }
