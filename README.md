@@ -5,6 +5,7 @@
 [![install with bioconda](https://img.shields.io/conda/vn/bioconda/bam2prof.svg?label=bioconda&color=brightgreen)](https://bioconda.github.io/recipes/bam2prof/README.html)
 [![Bioconda downloads](https://img.shields.io/conda/dn/bioconda/bam2prof.svg?label=bioconda%20downloads)](https://anaconda.org/bioconda/bam2prof)
 [![Ubuntu PPA](https://img.shields.io/badge/Ubuntu%20PPA-grenaud%2Fbam2prof-E95420.svg?logo=ubuntu&logoColor=white)](https://launchpad.net/~grenaud/+archive/ubuntu/bam2prof)
+[![nf-core module](https://img.shields.io/badge/nf--core-module-24B064.svg)](https://nf-co.re/modules/bam2prof)
 [![License](https://img.shields.io/github/license/grenaud/bam2prof)](LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.1093%2Fbioinformatics%2Fbtaf407-blue.svg)](https://doi.org/10.1093/bioinformatics/btaf407)
 
